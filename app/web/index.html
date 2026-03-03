@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Autonomous Business Builder</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">AI Insights</p>
+      <h1>Topic Insight Explorer</h1>
+      <p class="subtitle">Enter any topic and get market demand signals, audience pain points, go-to-market ideas, and financial outlook.</p>
+    </section>
+
+    <section class="panel">
+      <form id="pipeline-form">
+        <label>
+          Topic
+          <input id="topic" name="topic" type="text" placeholder="ai sales automation for clinics" required minlength="3">
+        </label>
+
+        <label>
+          Budget (USD)
+          <input id="budget_usd" name="budget_usd" type="number" min="0" step="10" value="1000">
+        </label>
+
+        <label>
+          Target Region
+          <input id="target_region" name="target_region" type="text" value="US" minlength="2">
+        </label>
+
+        <label class="checkbox-wrap">
+          <input id="use_llm" name="use_llm" type="checkbox">
+          Enable GenAI enrichment (optional)
+        </label>
+
+        <button id="submit-btn" type="submit">Run Full Pipeline</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="dashboard">
+      <article class="card wide hidden" id="summary-card">
+        <h2>Executive Summary</h2>
+        <div id="summary-content"></div>
+      </article>
+
+      <article class="card hidden" id="market-card">
+        <h2>Market Signals</h2>
+        <div id="market-content"></div>
+      </article>
+
+      <article class="card hidden" id="product-card">
+        <h2>Solution Recommendation</h2>
+        <div id="product-content"></div>
+      </article>
+
+      <article class="card hidden" id="marketing-card">
+        <h2>Go-To-Market Plan</h2>
+        <div id="marketing-content"></div>
+      </article>
+
+      <article class="card hidden" id="analytics-card">
+        <h2>Conversion Analytics</h2>
+        <div id="analytics-content"></div>
+      </article>
+
+      <article class="card hidden" id="finance-card">
+        <h2>Financial Projection</h2>
+        <div id="finance-content"></div>
+      </article>
+    </section>
+
+    <section class="dashboard">
+      <article class="card">
+        <h2>Recent Runs</h2>
+        <div id="history-content" class="small-muted">No runs yet.</div>
+      </article>
+      <article class="card">
+        <h2>Data and Methods Used</h2>
+        <div id="config-content" class="small-muted">Loading...</div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
